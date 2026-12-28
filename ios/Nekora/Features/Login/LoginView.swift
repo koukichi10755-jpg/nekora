@@ -92,7 +92,7 @@ struct LoginView: View {
             } catch let e as APIError {
                 await MainActor.run { self.error = e.errorDescription ?? e.localizedDescription; self.isProcessing = false }
             } catch {
-                await MainActor.run { self.error = e.localizedDescription; self.isProcessing = false }
+                await MainActor.run { self.error = error.localizedDescription; self.isProcessing = false }
             }
             await MainActor.run { self.isProcessing = false }
         }
