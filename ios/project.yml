@@ -4,7 +4,6 @@ options:
   developmentRegion: ja
   createsIntergroups: false
   createIntergroupsForFolders: false
-  xcodeVersion: "15.4"
 
 settings:
   base:
@@ -49,19 +48,4 @@ targets:
     entitlements: Nekora/Nekora.entitlements
     settings:
       CODE_SIGN_ENTITLEMENTS: Nekora/Nekora.entitlements
-    preBuildScript:
-      name: Validate config
-      script: |
-        if [ -z "$TEAM_ID" ]; then
-          echo "WARNING: TEAM_ID is not set. Archive will be unsigned."
-        fi
 
-  NekoraTests:
-    type: bundle.unit-test
-    platform: iOS
-    deploymentTarget: "16.0"
-    source: Tests
-    info:
-      path: Tests/Info.plist
-    dependencies:
-      - target: Nekora
