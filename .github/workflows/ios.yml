@@ -3,7 +3,7 @@ name: Build Nekora IPA
 on:
   workflow_dispatch:
   push:
-    branches: [main, master]
+    branches: [main, master, ios-ipa-ci]
 
 jobs:
   build:
