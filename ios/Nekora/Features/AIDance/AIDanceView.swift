@@ -47,7 +47,7 @@ struct AIDanceView: View {
                     }
                     .padding(.horizontal)
 
-                    Button(action: generate) {
+                    Button { Task { await generate() } } label: {
                         HStack {
                             if generating { ProgressView() }
                             Text("AI エモートを生成 / Generate AI emote")
@@ -121,7 +121,7 @@ struct AIDanceView: View {
             let data = try await APIClient.shared.post("/emotes/ai", token: token, body: [
                 "trackId": trackId,
                 "style": selectedStyle,
-                "name": generatedName.isEmpty ? nil : generatedName,
+                "name": generatedName.isEmpty ? NSNull() : generatedName,
                 "price": 150
             ])
             let resp = try JSONDecoder().decode(CreateAiEmoteResponse.self, from: data)
