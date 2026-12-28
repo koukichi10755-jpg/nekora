@@ -104,8 +104,8 @@ struct AIDanceView: View {
         guard let token = session.token else { return }
         do {
             let data = try await APIClient.shared.get("/music", token: token)
-            let resp = try JSONDecoder().decode([String: [Track]].self, from: data)
-            await MainActor.run { self.tracks = resp.tracks ?? [] }
+            let resp = try JSONDecoder().decode(MusicListResponse.self, from: data)
+            await MainActor.run { self.tracks = resp.tracks }
         } catch let e as APIError {
             await MainActor.run { self.error = e.errorDescription ?? e.localizedDescription }
         } catch {
