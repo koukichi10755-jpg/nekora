@@ -45,7 +45,6 @@ targets:
         NSLocationWhenInUseUsageDescription: 近くのプレイヤーとの接続に使用します.
         NSLocalNetworkUsageDescription: LAN内のプレイヤー発見に使用します.
         NSCalendarsUsageDescription: 予定の同期に使用しません.
-    entitlements: Nekora/Nekora.entitlements
     settings:
       CODE_SIGN_ENTITLEMENTS: Nekora/Nekora.entitlements
 
