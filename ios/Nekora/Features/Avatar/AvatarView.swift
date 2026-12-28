@@ -45,7 +45,7 @@ struct AvatarView: View {
         }
     }
 
-    private func colorBinding(_ keyPath: KeyPath<Avatar, String>) -> Binding<Color> {
+    private func colorBinding(_ keyPath: WritableKeyPath<Avatar, String>) -> Binding<Color> {
         Binding<Color>(
             get: { Color(hex: avatar[keyPath: keyPath]) ?? .blue },
             set: { newValue in
