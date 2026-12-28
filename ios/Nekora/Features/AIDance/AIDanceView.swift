@@ -67,7 +67,7 @@ struct AIDanceView: View {
                                 Image(systemName: "figure.dance").foregroundColor(.purple)
                                 VStack(alignment: .leading) {
                                     Text(generatedName.isEmpty ? "AI Emote" : generatedName).font(.subheadline).fontWeight(.semibold)
-                                    Text("\(selectedStyle) · \(selectedTrackId.map { tracks.first(where: { $0.id == $0 })?.bpm ?? 0 } BPM").font(.caption).foregroundColor(.secondary)
+                                    Text("\(selectedStyle) · \(tracks.first(where: { $0.id == selectedTrackId })?.bpm ?? 0) BPM").font(.caption).foregroundColor(.secondary)
                                 }
                                 Spacer()
                                 Button("購入 / Buy (150 Coin)") {
