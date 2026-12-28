@@ -47,7 +47,7 @@ final class APIClient {
     }
 }
 
-enum APIError: Error, Equatable, LocalizedError {
+enum APIError: Error, LocalizedError {
     case http(Int, String)
     case decoding(Error)
     case network(Error)
