@@ -39,20 +39,20 @@ final class SessionStore: ObservableObject {
 
 final class KeychainService {
     private func query(for service: String) -> [String: Any] {
-        [kSecClass: kSecClassGenericPassword, kSecAttrService: Bundle.main.bundleIdentifier ?? "nekora", kSecAttrAccount: service, kSecAttrAccessible: kSecAttrAccessibleWhenUnlockedThisDeviceOnly]
+        [String(kSecClass): kSecClassGenericPassword, String(kSecAttrService): Bundle.main.bundleIdentifier ?? "nekora", String(kSecAttrAccount): service, String(kSecAttrAccessible): kSecAttrAccessibleWhenUnlockedThisDeviceOnly]
     }
 
     func save(_ service: String, value: String) {
         delete(service)
         var q = query(for: service)
-        q[kSecValueData] = value.data(using: .utf8)!
+        q[String(kSecValueData)] = value.data(using: .utf8)!
         SecItemAdd(q as CFDictionary, nil)
     }
 
     func load(_ service: String) -> String? {
         var q = query(for: service)
-        q[kSecReturnData] = kCFBooleanTrue!
-        q[kSecMatchLimit] = kSecMatchLimitOne
+        q[String(kSecReturnData)] = kCFBooleanTrue!
+        q[String(kSecMatchLimit)] = kSecMatchLimitOne
         var item: CFTypeRef?
         guard SecItemCopyMatching(q as CFDictionary, &item) == errSecSuccess else { return nil }
         guard let data = item as? Data else { return nil }
