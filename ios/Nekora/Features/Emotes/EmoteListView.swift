@@ -100,7 +100,7 @@ struct EmoteRow: View {
     var body: some View {
         HStack(spacing: 14) {
             RoundedRectangle(cornerRadius: 8)
-                .fill(Color(hex: "#" + String(format: "%06X", Int.random(in: 0...0xFFFFFF))))
+                .fill(Color(hex: "#" + String(format: "%06X", Int.random(in: 0...0xFFFFFF))) ?? .purple)
                 .frame(width: 56, height: 56)
                 .overlay(Image(systemName: "figure.dance").foregroundColor(.white))
             VStack(alignment: .leading, spacing: 4) {
