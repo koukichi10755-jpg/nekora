@@ -58,8 +58,8 @@ struct ChatView: View {
             if let data = text.data(using: .utf8),
                let env = try? JSONDecoder().decode(WSEnvelope.self, from: data),
                env.type == "chat.message" {
-                if let d = try JSONSerialization.data(withJSONObject: env.payload ?? [:], options: []),
-                   let msg = try? JSONDecoder().decode(ChatMessage.self, from: d) {
+                let d = try JSONSerialization.data(withJSONObject: env.payload ?? [:], options: [])
+                if let msg = try? JSONDecoder().decode(ChatMessage.self, from: d) {
                     await MainActor.run { self.messages.append(msg) }
                 }
             }
@@ -92,7 +92,7 @@ struct MessageRow: View {
             Text(message.username).font(.caption2).foregroundColor(.secondary)
             Text(message.text).font(.body)
             Spacer()
-            Text(message.at, formatter: timeFormatter).font(.caption2).foregroundColor(.tertiary)
+            Text(message.at, formatter: timeFormatter).font(.caption2).foregroundColor(.secondary)
         }
         .padding(.horizontal)
         .padding(.vertical, 2)
