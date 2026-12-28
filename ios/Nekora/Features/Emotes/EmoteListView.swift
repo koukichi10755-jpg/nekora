@@ -44,8 +44,8 @@ struct EmoteListView: View {
         guard let token = session.token else { return }
         do {
             let data = try await APIClient.shared.get("/emotes", token: token)
-            let resp = try JSONDecoder().decode([String: [EmoteShopItem]].self, from: data)
-            await MainActor.run { self.items = resp.emotes ?? [] }
+            let resp = try JSONDecoder().decode(EmotesResponse.self, from: data)
+            await MainActor.run { self.items = resp.emotes }
         } catch let e as APIError {
             await MainActor.run { self.error = e.errorDescription ?? e.localizedDescription }
         } catch {
@@ -87,7 +87,7 @@ struct EmoteListView: View {
         } catch let e as APIError {
             await MainActor.run { self.error = e.errorDescription ?? e.localizedDescription }
         } catch {
-            await MainActor.run { self.error = e.localizedDescription }
+            await MainActor.run { self.error = error.localizedDescription }
         }
     }
 }
