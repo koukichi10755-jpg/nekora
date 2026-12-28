@@ -130,7 +130,7 @@ struct HomeView: View {
         } catch let e as APIError {
             await MainActor.run { self.error = e.errorDescription ?? e.localizedDescription }
         } catch {
-            await MainActor.run { self.error = e.localizedDescription }
+            await MainActor.run { self.error = error.localizedDescription }
         }
     }
 
