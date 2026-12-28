@@ -22,8 +22,8 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
         nav.backgroundColor = UIColor.systemGreen
         nav.titleTextAttributes = [.foregroundColor: UIColor.white]
         nav.largeTitleTextAttributes = [.foregroundColor: UIColor.white]
-        UINavigationBar.standardAppearance = nav
-        UINavigationBar.scrollEdgeAppearance = nav
+        UINavigationBar.appearance().standardAppearance = nav
+        UINavigationBar.appearance().scrollEdgeAppearance = nav
         UITabBar.appearance().unselectedItemTintColor = UIColor.systemGreen
     }
 }
