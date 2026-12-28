@@ -144,7 +144,7 @@ struct TrackRow: View {
             if isSelected {
                 Image(systemName: isPlaying ? "pause.fill" : "play.fill").foregroundColor(.green)
             } else {
-                Image(systemName: "chevron.right").foregroundColor(.tertiary)
+                Image(systemName: "chevron.right").foregroundColor(.secondary)
             }
         }
         .contentShape(Rectangle())
