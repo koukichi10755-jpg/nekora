@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// Avatar settings — pick from local preset or best-effort Roblox public lookup.
 struct AvatarView: View {
