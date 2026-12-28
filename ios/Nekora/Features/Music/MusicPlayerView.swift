@@ -4,6 +4,7 @@ import AVFoundation
 /// Music player — original synthesised tracks with volume and play/pause,
 /// linked to Emote (music-driven emote).
 struct MusicPlayerView: View {
+    @EnvironmentObject var session: SessionStore
     @State private var tracks: [Track] = []
     @State private var selected: Track?
     @State private var isPlaying = false
@@ -85,8 +86,8 @@ struct MusicPlayerView: View {
         guard let token = sessionToken else { return }
         do {
             let data = try await APIClient.shared.get("/music", token: token)
-            let resp = try JSONDecoder().decode([String: [Track]].self, from: data)
-            await MainActor.run { self.tracks = resp.tracks ?? [] }
+            let resp = try JSONDecoder().decode(MusicListResponse.self, from: data)
+            await MainActor.run { self.tracks = resp.tracks }
         } catch let e as APIError {
             await MainActor.run { self.error = e.errorDescription ?? e.localizedDescription }
         } catch {
@@ -94,10 +95,7 @@ struct MusicPlayerView: View {
         }
     }
 
-    private var sessionToken: String? {
-        // best effort: we need token; expose via environment in real app
-        nil
-    }
+    private var sessionToken: String? { session.token }
 
     private func select(_ track: Track) {
         selected = track
