@@ -24,7 +24,7 @@ struct EmoteListView: View {
                         Task { await buy(emoteId: item.id) }
                     }, onEquip: {
                         Task { await equip(emoteId: item.id) }
-                    }
+                    })
                 }
             }
             .navigationTitle("エモートショップ / Emote Shop")
@@ -49,7 +49,7 @@ struct EmoteListView: View {
         } catch let e as APIError {
             await MainActor.run { self.error = e.errorDescription ?? e.localizedDescription }
         } catch {
-            await MainActor.run { self.error = e.localizedDescription }
+            await MainActor.run { self.error = error.localizedDescription }
         }
     }
 
