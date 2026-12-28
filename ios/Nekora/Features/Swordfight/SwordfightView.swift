@@ -109,7 +109,13 @@ struct SwordfightView: View {
             await MainActor.run { scene.applyRoundEnd(env.payload) }
         case "match.end":
             await MainActor.run {
-                self.matchResult = MatchEnd(payload: env.payload)
+                if let payload = env.payload,
+                   let data = try? JSONSerialization.data(withJSONObject: payload),
+                   let result = try? JSONDecoder().decode(MatchEnd.self, from: data) {
+                    self.matchResult = result
+                } else {
+                    self.matchResult = MatchEnd(winnerId: nil, winnerName: nil, scores: [:])
+                }
                 self.showingEnd = true
             }
         case "room.emote":
@@ -117,7 +123,7 @@ struct SwordfightView: View {
         case "coins.update":
             await MainActor.run { scene.applyCoins(env.payload) }
         case "error":
-            await MainActor.run { self.error = String(describing: env.payload ?? "") }
+            await MainActor.run { self.error = (env.payload?["message"] as? String) ?? String(describing: env.payload ?? [:]) }
         default: break
         }
     }
