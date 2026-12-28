@@ -1,5 +1,6 @@
 import Foundation
 import SwiftUI
+import Security
 
 final class SessionStore: ObservableObject {
     @Published var token: String?
