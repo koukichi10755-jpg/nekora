@@ -93,6 +93,14 @@ struct EmoteShopItem: Codable, Identifiable {
     var equipped: Bool = false
 }
 
+struct EmotesResponse: Decodable {
+    var emotes: [EmoteShopItem]
+}
+
+struct MusicListResponse: Decodable {
+    var tracks: [Track]
+}
+
 struct PurchaseResponse: Codable {
     var ok: Bool
     var balance: Int
@@ -199,9 +207,52 @@ struct BlockListResponse: Codable {
 }
 
 // MARK: - Realtime envelope
-struct WSEnvelope: Codable {
+private enum JSONValue: Decodable {
+    case string(String)
+    case integer(Int)
+    case number(Double)
+    case bool(Bool)
+    case object([String: JSONValue])
+    case array([JSONValue])
+    case null
+
+    init(from decoder: Decoder) throws {
+        let value = try decoder.singleValueContainer()
+        if value.decodeNil() { self = .null }
+        else if let v = try? value.decode(Bool.self) { self = .bool(v) }
+        else if let v = try? value.decode(Int.self) { self = .integer(v) }
+        else if let v = try? value.decode(Double.self) { self = .number(v) }
+        else if let v = try? value.decode(String.self) { self = .string(v) }
+        else if let v = try? value.decode([String: JSONValue].self) { self = .object(v) }
+        else if let v = try? value.decode([JSONValue].self) { self = .array(v) }
+        else { self = .null }
+    }
+
+    var foundationValue: Any {
+        switch self {
+        case .string(let v): return v
+        case .integer(let v): return v
+        case .number(let v): return v
+        case .bool(let v): return v
+        case .object(let v): return v.mapValues { $0.foundationValue }
+        case .array(let v): return v.map { $0.foundationValue }
+        case .null: return NSNull()
+        }
+    }
+}
+
+struct WSEnvelope: Decodable {
     var type: String
-    var payload: [String: Any]?  // decoded lazily per type
+    var payload: [String: Any]?
+
+    private enum CodingKeys: String, CodingKey { case type, payload }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        type = try container.decode(String.self, forKey: .type)
+        let values = try container.decodeIfPresent([String: JSONValue].self, forKey: .payload)
+        payload = values?.mapValues { $0.foundationValue }
+    }
 }
 
 extension WSEnvelope: CustomStringConvertible {
